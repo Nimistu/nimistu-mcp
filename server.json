@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.nimistu/nimistu-mcp",
+  "description": "Free, no-API-key MCP server for the Estonian Business Register (Äriregister) — query any Estonian company, person, beneficial owner, trademark, or activity sector in natural language over nimistu.ee open data. Read-only, source-traceable, Estonian and English.",
+  "repository": {
+    "url": "https://github.com/Nimistu/nimistu-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://nimistu.ee/api/mcp"
+    },
+    {
+      "type": "sse",
+      "url": "https://nimistu.ee/api/sse"
+    }
+  ]
+}
