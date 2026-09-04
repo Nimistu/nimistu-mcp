@@ -1,6 +1,6 @@
 # nimistu MCP — Estonian Business Register for AI assistants
 
-[![smithery badge](https://smithery.ai/badge/nimistu/nimistu)](https://smithery.ai/servers/nimistu/nimistu)
+[![LightNow capabilities](https://lightnow.ai/badge/io.github.Nimistu/nimistu-mcp)](https://lightnow.ai/servers/io.github.Nimistu/nimistu-mcp)
 
 Connect any MCP-compatible AI assistant (Claude, Cursor, ChatGPT, and more) to the
 **Estonian Business Register (Äriregister)** and related open data. Ask about any
