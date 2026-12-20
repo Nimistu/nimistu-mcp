@@ -1,22 +1,18 @@
-# nimistu MCP — Estonian Business Register for AI assistants
+# nimistu MCP: public data on Estonian companies for AI assistants
 
-[![smithery badge](https://smithery.ai/badge/nimistu/nimistu)](https://smithery.ai/servers/nimistu/nimistu)
+Connect Claude, Cursor, ChatGPT or another application that supports MCP to public data on
+Estonian companies. Ask about a company, a person, a trademark or an activity in plain
+language. Free, no API key, read-only.
 
-Connect any MCP-compatible AI assistant (Claude, Cursor, ChatGPT, and more) to the
-**Estonian Business Register (Äriregister)** and related open data. Ask about any
-Estonian company, person, trademark, or activity sector in plain
-language — **free, no API key, read-only** — with every answer traceable to its source.
+The server belongs to [nimistu.ee](https://nimistu.ee), run by the Estonian non-profit
+Nimistu MTÜ. It is not the state Business Register. For an official record, use the
+[e-Business Register](https://ariregister.rik.ee/eng).
 
-Powered by **[nimistu.ee](https://nimistu.ee)**, a free, ad-free public register that
-aggregates 60+ official Estonian open-data sources, each field carrying its source and
-last-update date.
+- **Address (Streamable HTTP):** `https://nimistu.ee/api/mcp`
+- **Languages:** Estonian and English
+- **Status:** beta, the tools may still change
 
-- **Endpoint (Streamable HTTP):** `https://nimistu.ee/api/mcp`
-- **Free** — no API key, no signup, read-only
-- **Bilingual** — Estonian and English
-- **Traceable** — every answer is source- and date-stamped
-
-## Quick start
+## Setup
 
 ### Claude Code
 
@@ -24,9 +20,14 @@ last-update date.
 claude mcp add --transport http nimistu https://nimistu.ee/api/mcp
 ```
 
+### Claude
+
+Add a custom connector in the settings and paste the address above.
+[Guide](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
+
 ### Cursor
 
-Add to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project):
+Add to `~/.cursor/mcp.json`, or to `.cursor/mcp.json` in a project:
 
 ```json
 {
@@ -38,19 +39,9 @@ Add to `~/.cursor/mcp.json` (global) or `.cursor/mcp.json` (project):
 }
 ```
 
-### Claude Desktop and other clients
+### Applications that only run local servers
 
-```json
-{
-  "mcpServers": {
-    "nimistu": {
-      "url": "https://nimistu.ee/api/mcp"
-    }
-  }
-}
-```
-
-Stdio-only clients can bridge via [`mcp-remote`](https://www.npmjs.com/package/mcp-remote):
+Use [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) as a bridge:
 
 ```json
 {
@@ -63,71 +54,62 @@ Stdio-only clients can bridge via [`mcp-remote`](https://www.npmjs.com/package/m
 }
 ```
 
-**Transports:** Streamable HTTP at `https://nimistu.ee/api/mcp` (recommended) · SSE at
-`https://nimistu.ee/api/sse`.
+## Try it
 
-## What you can ask
+> Find Nimistu MTÜ, registry code 80673204. On what date was the association registered?
+> Add a link where I can check the date.
 
-You talk to it in natural language — you don't need to know table names or tool details.
+More examples:
 
-- Tell me about an Estonian OÜ — owners, board, financials
-- Which companies is a given person connected to?
-- What happened in the Estonian Business Register today?
-- Top 10 taxpayers and employers in Estonia
-- Find trademarks containing a word — and who owns them
-- How many retail companies (EMTAK 47.8) are there, and where?
-- Compare the 2024 financials of three companies
+- Who is on this company's board according to the latest data? Add the date of the data.
+- Compare these two companies' revenue for 2024. If a report is missing, leave that cell empty.
+- Find the five largest employers and explain which period the headcount covers.
+- Find trademarks containing a word, and who owns them.
 
-## Capabilities
+If you know the registry code, include it. Open the link in the answer to check it.
 
-Ten tools over the full nimistu.ee dataset:
+## Tools
 
-| Capability | What it covers |
+| Tool | What it does |
 | --- | --- |
-| **Company profile** | status, address, activity (EMTAK), VAT, employees, financials, tax debt, board (with appointment dates), owners, trademarks |
-| **Annual reports** | every filed majandusaasta aruanne: revenue, profit, employees, equity, assets, liabilities, labour cost, plus computed ratios and the EMTAK sector median |
-| **Ownership structure** | subsidiaries, associates, foreign parent, group structure |
-| **Person & connections** | a person's current and former ties to Estonian companies (board, shareholder, representative) |
-| **Fresh registry events** | what changed in the Estonian Business Register today |
-| **Rankings** | curated top lists — taxpayers, employers, procurement winners, MPs in business, and more |
-| **Trademark search** | EUIPO trademarks by text, with their owners |
-| **Sector lookup** | companies by EMTAK activity code, with counts and locations |
-| **EMTAK classification** | resolve and explain Estonian activity codes |
+| `search` | Search companies, people and trademarks |
+| `fetch` | Full content of a record, by id from `search` |
+| `get_company` | A company's data by registry code: status, address, activity, taxes, tax debt, board, shareholders, subsidiaries, trademarks |
+| `get_person` | A person and their links to companies |
+| `annual_reports` | Figures from a company's annual reports |
+| `lookup_emtak` | Search EMTAK activity codes |
+| `companies_by_emtak` | Companies by activity |
+| `search_trademarks` | Search EU and Estonian trademarks |
+| `whats_new_today` | Daily summary and new registrations |
+| `rankings` | Rankings such as largest taxpayers, employers and procurement winners |
 
 ## What it does not cover
 
 Worth knowing before you rely on a negative answer:
 
-- **Registry entry history.** Company profiles are current state only — no kanded,
-  no määrused, no pending menetlused. An answer about a company is about today,
-  and will not mention an ongoing proceeding.
-- **Beneficial owners.** Estonia's FIU withdrew public access to the beneficial
-  owner register on 10 July 2026 following the CJEU ruling, so this server no
-  longer returns them.
-- **Court decisions and public-authority documents.** Separate corpora, served by
-  [lahend.ee](https://lahend.ee/mcp) and
-  [dokumendiregister.ee](https://dokumendiregister.ee/mcp) respectively.
-- **Real-time data.** Sources refresh on their own cadences, mostly nightly.
-  `get_company` returns `dataAsOf` so you can see how stale an answer is rather
-  than having to assume.
+- **Pending proceedings and register history.** A company's data shows its current state. An
+  answer will not mention an ongoing proceeding or earlier register entries.
+- **Beneficial owners.** Public access to Estonia's beneficial owner register ended on
+  10 July 2026, so this server does not return them.
+- **Court decisions and public authorities' documents.** These have their own servers at
+  [lahend.ee](https://lahend.ee/mcp) and [dokumendiregister.ee](https://dokumendiregister.ee/mcp).
+- **Real-time data.** Most sources are updated nightly. `get_company` returns `dataAsOf`, so you
+  can see how old an answer is.
 
-## Data sources and attribution
+## Where your query goes
 
-nimistu aggregates 60+ official sources — Äriregister (RIK), the Estonian Tax and
-Customs Board (EMTA), EUIPO, public-procurement registers, sanctions lists, and more.
-Each field shows its source and last-update date.
+Your chat is processed by the service you chose. When it uses this server, it sends a query to
+nimistu.ee. Leave out confidential notes and personal data that the search does not need.
 
-- Sources: <https://nimistu.ee/allikad>
-- Usage terms: <https://nimistu.ee/litsents>
-- Machine-readable index for agents: <https://nimistu.ee/llms.txt>
+## Data and terms
 
-## Links
+- Data sources and when each was last updated: <https://nimistu.ee/en/sources>
+- Licence and attribution: <https://nimistu.ee/en/license>
+- Guide: <https://nimistu.ee/en/mcp>
+- Summary for AI agents: <https://nimistu.ee/llms.txt>
+- Report a mistake: <https://nimistu.ee/en/contact>
 
-- Website — <https://nimistu.ee>
-- MCP connection page — <https://nimistu.ee/mcp>
+## Licence
 
-## License
-
-The configuration examples and documentation in this repository are released under the
-[MIT License](LICENSE). The nimistu.ee service and the underlying register data have
-their own terms — see <https://nimistu.ee/litsents>.
+The examples and documentation in this repository are under the [MIT License](LICENSE). The
+nimistu.ee service and the underlying register data have their own terms, linked above.

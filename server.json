@@ -1,22 +1,18 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Nimistu/nimistu-mcp",
-  "title": "nimistu — Estonian Business Register",
-  "description": "Estonian Business Register: companies, people, beneficial owners, trademarks. Free, no API key.",
+  "title": "nimistu - public data on Estonian companies",
+  "description": "Public data on Estonian companies, people and trademarks from nimistu.ee. Free, no API key.",
   "websiteUrl": "https://nimistu.ee",
   "repository": {
     "url": "https://github.com/Nimistu/nimistu-mcp",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.1.0",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://nimistu.ee/api/mcp"
-    },
-    {
-      "type": "sse",
-      "url": "https://nimistu.ee/api/sse"
     }
   ]
 }
