@@ -11,6 +11,7 @@ Nimistu MTÜ. It is not the state Business Register. For an official record, use
 - **Address (Streamable HTTP):** `https://nimistu.ee/api/mcp`
 - **Languages:** Estonian and English
 - **Status:** beta, the tools may still change
+- **Directory listing:** [Smithery](https://smithery.ai/servers/nimistu/nimistu)
 
 ## Setup
 
