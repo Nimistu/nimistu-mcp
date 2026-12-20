@@ -1,0 +1,28 @@
+name: Publish to the MCP Registry
+
+# Started by hand after changing server.json and raising its version.
+on: workflow_dispatch
+
+permissions:
+  id-token: write # proves to the registry that the run belongs to this repository
+  contents: read
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      VERSION: v1.8.41
+      SHA256: 19c312e8ca959461cdcd66dd64439a0cbfba0ba0ad546faf9ab2b69d66955821
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Download mcp-publisher and check it
+        run: |
+          set -euo pipefail
+          curl -fsSL -o p.tgz "https://github.com/modelcontextprotocol/registry/releases/download/${VERSION}/mcp-publisher_linux_amd64.tar.gz"
+          echo "${SHA256}  p.tgz" | sha256sum -c -
+          tar xzf p.tgz mcp-publisher
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish
